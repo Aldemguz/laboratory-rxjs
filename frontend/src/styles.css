@@ -362,3 +362,67 @@ code {
   font-size: 0.78rem;
   background: rgba(51,65,85,0.6);
 }
+
+/* ═══ Credit Card ═══ */
+.credit-card {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--surface), var(--surface2));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  max-width: 260px;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.credit-card:hover {
+  border-color: var(--accent2);
+  box-shadow: 0 4px 24px rgba(129,140,248,0.2);
+  transform: translateY(-1px);
+}
+
+.credit-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.credit-card strong {
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.credit-card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.72rem;
+}
+
+.credit-card a:hover {
+  text-decoration: underline;
+}
+
+.credit-country {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 768px) {
+  .credit-card {
+    top: auto;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    font-size: 0.68rem;
+    padding: 0.4rem 0.7rem;
+    max-width: 220px;
+  }
+  .credit-icon { font-size: 1.2rem; }
+}
