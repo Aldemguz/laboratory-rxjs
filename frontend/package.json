@@ -1,0 +1,17 @@
+{
+  "name": "rxjs-learn-frontend",
+  "version": "1.0.0",
+  "description": "Frontend para aprender RxJS a fondo con TypeScript",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12"
+  }
+}
