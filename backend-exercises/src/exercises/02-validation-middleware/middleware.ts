@@ -1,6 +1,10 @@
 import { Request, Response, NextFunction, Router } from "express";
+import { v4 as uuidv4 } from "uuid";
 
 const router = Router();
+
+// ─── Almacén en memoria (simula persistencia) ───
+const users: any[] = [];
 
 // ❌ TODO: Este middleware de validación no tipa el resultado.
 // Después de validar, el siguiente handler sigue viendo req.body como `any`.
@@ -47,7 +51,7 @@ router.post("/users", validate(createUserSchema), (req: Request, res: Response) 
   const { nombre, email, password } = req.body;
 
   const user: any = {
-    id: "generated",
+    id: uuidv4(),
     nombre,
     email,
     password,
@@ -59,6 +63,7 @@ router.post("/users", validate(createUserSchema), (req: Request, res: Response) 
     version: 1,
   };
 
+  users.push(user);
   res.status(201).json({ ok: true, data: user });
 });
 
@@ -91,10 +96,16 @@ router.get("/users", validateQuery(listUsersQuerySchema), (req: Request, res: Re
   // ❌ req.query sigue siendo ParsedQs — no es nuestro tipo validado
   const { page, limit, rol } = req.query as any;
 
+  let filtered = users.filter((u: any) => u.deleted_at === null);
+  if (rol) filtered = filtered.filter((u: any) => u.rol === rol);
+
+  const start = ((page || 1) - 1) * (limit || 10);
+  const paginated = filtered.slice(start, start + (limit || 10));
+
   res.json({
     ok: true,
-    data: [],
-    meta: { page, limit },
+    data: paginated,
+    meta: { page, limit, total: filtered.length },
   });
 });
 
@@ -102,7 +113,12 @@ router.get("/users", validateQuery(listUsersQuerySchema), (req: Request, res: Re
 router.get("/users/:id", (req: Request, res: Response) => {
   const id: any = req.params.id;
   // ❌ Sin validar si `id` tiene formato UUID
-  res.json({ ok: true, data: { id } });
+  const user = users.find((u: any) => u.id === id);
+  if (!user) {
+    res.status(404).json({ ok: false, error: { code: "NOT_FOUND", message: "Usuario no encontrado" } });
+    return;
+  }
+  res.json({ ok: true, data: user });
 });
 
 export default router;
