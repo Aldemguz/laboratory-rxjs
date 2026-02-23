@@ -1,0 +1,33 @@
+{
+  "name": "typescript-backend-exercises",
+  "version": "1.0.0",
+  "description": "Laboratorio educativo de TypeScript con Express — ejercicios y soluciones",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev:solutions": "ts-node-dev --respawn --transpile-only src/server-solutions.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "ex:01": "ts-node-dev --transpile-only src/exercises/01-request-response/controller.ts",
+    "ex:02": "ts-node-dev --transpile-only src/exercises/02-validation-middleware/middleware.ts",
+    "ex:03": "ts-node-dev --transpile-only src/exercises/03-generic-repository/repository.ts",
+    "ex:04": "ts-node-dev --transpile-only src/exercises/04-error-handling/errorHandler.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^9.0.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@types/uuid": "^9.0.7",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.2"
+  }
+}
